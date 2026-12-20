@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.streamlit/secrets.toml
+.DS_Store
+.ipynb_checkpoints/
+
+# Downloaded and generated data. Rebuild with: python -m delay_ledger.build
+data/raw/
+data/*.duckdb
+data/processed/delays_clean.csv

@@ -1,0 +1,16 @@
+step,action,rows,delay_minutes,note
+Rows in the raw files,start,77149,,
+Date or time missing or impossible,dropped,0,0,Cannot be placed on a day or in an hour
+"Outside the years analysed (2024, 2025)",dropped,24945,61074,Only complete calendar years are compared
+Delay minutes missing or negative,dropped,0,0,No usable delay length
+Station missing,dropped,0,0,Cannot be placed on the map
+Exact duplicate of another row,dropped,74,21,Every column identical: the same incident logged twice
+Day of week did not match the date,fixed,0,0,Day name recomputed from the date
+"Station name cut off, misspaced or carrying a note",fixed,1374,3988,"Text repaired, e.g. 'FINCH STATION - PLATFORM 2' to 'FINCH STATION'"
+Old or alternative station name,fixed,3960,9417,"Mapped to the current name, e.g. 'DUNDAS STATION' to 'TMU STATION'"
+Line label was an older spelling of a subway line,fixed,11,18,'YUS' rewritten as 'YU'
+"Location is not a single station (yard, stretch of track, whole line)",flagged,2669,5515,Kept with is_station = FALSE; left out of station rankings only
+"Line is blank, covers two lines, or is not a subway line",flagged,875,74,Kept with line = 'OTHER'
+Delay code is not in either code lookup,flagged,10,14,Kept; shown as 'UNKNOWN CODE' when joined to the lookup
+"Zero-minute entry (incident logged, no train held)",flagged,33646,0,"Kept; counted as an incident, never as a delay"
+Rows in the clean table,end,52130,145021,
