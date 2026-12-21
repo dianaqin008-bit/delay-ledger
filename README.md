@@ -12,20 +12,10 @@ One caution on the word "cost". The data records **train-delay minutes**: how lo
 
 ## Findings
 
-<!-- TODO(you): this section is the point of the project. Replace it with two or
-three specific things you found, in your own words. Places to look:
-  - Do the same stations top the ranking in both years, or does one long
-    shutdown move a station up? (Compare "Which stations lose the most time?"
-    with "Longest single delays" for 2025.)
-  - The top causes are mostly about people, not equipment. Is that what you
-    expected? How would you check it with a GROUP BY on the first letters of
-    the code?
-  - Look at Sunday mornings in the heatmap, then at the count of delays in
-    the table under it. What might explain the 8 a.m. square?
-  - Two thirds of the log is zero-minute entries. What would the averages
-    look like if you had left them in? -->
-
-_To be written._
+- Most delays are short, and a few long ones carry a large share of the lost time. In 2025 the subway logged 9,092 delays of a minute or more, adding up to 70,755 minutes. The median delay was 5 minutes, but the 66 delays of an hour or more (0.7% of delays) made up 12.7% of the minutes.
+- The biggest causes are about people, not equipment. The top five causes (a disorderly patron, two kinds of ill or injured customer, an unauthorized person at track level, and "security other") account for 23,558 minutes, a third of the year's total.
+- A station ranking can turn on a single day. Eglinton tops 2025 with 2,836 minutes, but 807 of them came from one weather shutdown on February 16, 2025. Without that day it drops to 2,021 minutes, below Kipling, Kennedy and Wilson.
+- How zero-minute entries are handled changes the averages. They are 64.6% of the 2025 log. Counting them would cut the mean delay from 7.8 minutes to about 2.8.
 
 ## Results from the first run (2026-12-20)
 
@@ -161,7 +151,7 @@ Licence: [Open Government Licence - Toronto](https://open.toronto.ca/open-data-l
 - [x] Cleaning rules with a counted report, and tests
 - [x] Eight SQL queries, two with window functions
 - [x] Streamlit dashboard with year and line filters, showing the SQL
-- [ ] Write the Findings section
+- [x] Write the Findings section
 - [ ] Deploy on Streamlit Community Cloud and link it above
 - [ ] Rebuild one chart in Tableau Public or Power BI from `delays_clean.csv`
 - [ ] Add bus and streetcar delays across several years (see the `TODO(you)` in `download.py`)
